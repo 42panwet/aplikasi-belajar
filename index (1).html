@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruang Belajar Kelas 4 – SD Negeri 2 Panerusan Wetan</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#4f46e5;--p2:#7c3aed;--g:#10b981;--r:#ef4444;--y:#fbbf24;--bg:#eef2ff;--c:#fff;--t:#1f2547}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.65 Nunito,"Segoe UI",system-ui,sans-serif;color:var(--t);background:var(--bg) radial-gradient(circle at 10% 0,#fde68a55 0,transparent 35%),radial-gradient(circle at 95% 20%,#a5f3fc66 0,transparent 35%) fixed}
+h1,h2,h3,.score{font-family:"Baloo 2",Nunito,sans-serif}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#4f46e5,#7c3aed 60%,#ec4899);color:#fff;padding:26px 16px 34px;text-align:center;border-radius:0 0 36px 36px}
+header:before,header:after{content:"";position:absolute;border-radius:50%;background:#ffffff22}
+header:before{width:160px;height:160px;left:-40px;top:-50px}header:after{width:120px;height:120px;right:-20px;bottom:-40px}
+header h1{margin:0;font-size:clamp(1.5rem,5vw,2.3rem);position:relative}header p{margin:4px 0 0;opacity:.95;position:relative;font-weight:700}
+.badge{display:inline-block;background:#ffffff30;border-radius:99px;padding:2px 14px;font-size:.85rem;margin-bottom:6px;position:relative}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px 10px;margin:-20px auto 6px;max-width:640px;background:#fff;border-radius:99px;position:sticky;top:8px;box-shadow:0 8px 24px #4f46e533;z-index:5}
+nav button{flex:1 1 70px;padding:8px 6px;font-size:.92rem;border-radius:99px}
+nav button.alt{background:transparent;color:var(--t)}nav button.on{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}
+main{max-width:880px;margin:auto;padding:14px}
+.card{background:var(--c);border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 6px 20px #4f46e51a;animation:up .4s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+button,.btn{font:inherit;font-weight:800;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border:0;border-radius:14px;padding:11px 18px;cursor:pointer;box-shadow:0 4px 0 #3730a3;transition:.15s}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(3px);box-shadow:0 1px 0 #3730a3}
+button.alt{background:#e0e7ff;color:var(--p);box-shadow:0 4px 0 #c7d2fe}button.ok{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 4px 0 #047857}button:disabled{opacity:.45;pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tp{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:18px 10px;color:#fff;border-radius:20px;box-shadow:0 6px 0 #0003}
+.tp .em{font-size:2.4rem}.tp b{font-family:"Baloo 2";font-size:1.1rem}.tp small{opacity:.9}
+.c0{background:linear-gradient(135deg,#6366f1,#8b5cf6)}.c1{background:linear-gradient(135deg,#f59e0b,#f97316)}.c2{background:linear-gradient(135deg,#10b981,#14b8a6)}.c3{background:linear-gradient(135deg,#ec4899,#f43f5e)}.c4{background:linear-gradient(135deg,#0ea5e9,#2563eb)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;color:var(--t);border:3px solid #e0e7ff;box-shadow:none;margin:9px 0;font-weight:700}
+.opt:hover{border-color:#a5b4fc}.opt .lt{flex:none;width:34px;height:34px;border-radius:50%;background:#e0e7ff;color:var(--p);display:grid;place-items:center}
+.opt.sel{border-color:var(--p);background:#eef2ff}.opt.sel .lt{background:var(--p);color:#fff}
+.opt.b{border-color:var(--g);background:#d1fae5}.opt.s{border-color:var(--r);background:#fee2e2}
+.bar{height:14px;background:#e0e7ff;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#fbbf24);border-radius:9px;transition:width .4s}
+.step{background:#fffbeb;border-left:6px solid var(--y);padding:10px 14px;margin:10px 0;border-radius:12px;animation:up .3s both}
+.box{background:#eef2ff;border-left:6px solid var(--p);padding:10px 14px;border-radius:12px;margin:10px 0}
+.score{font-size:4rem;font-weight:800;text-align:center;line-height:1.1}
+input{font:inherit;padding:11px;border:3px solid #e0e7ff;border-radius:12px;width:100%}input:focus{outline:0;border-color:var(--p)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.pb{font-size:.9rem;color:#64748b;font-weight:700;margin-bottom:6px}
+.hero{background:linear-gradient(135deg,#fff,#eef2ff)}
+.cf{position:fixed;top:-12px;width:10px;height:14px;z-index:99;animation:fall 3s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(min-width:700px){body{font-size:18px}}
+</style>
+</head>
+<body>
+<header><span class="badge">🎒 Belajar Mandiri · Gratis</span><h1>📚 Ruang Belajar Kelas 4</h1><p>SD Negeri 2 Panerusan Wetan · Matematika</p></header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+// ===== DATA MATERI =====
+const T=[
+{n:"Nilai Tempat & Bilangan",i:"🔢",m:`<p>Bilangan besar disusun dari <b>nilai tempat</b>: satuan, puluhan, ratusan, ribuan, puluh ribuan.</p><div class="box">Contoh <b>45.372</b>:<br>4 = 40.000 · 5 = 5.000 · 3 = 300 · 7 = 70 · 2 = 2<br>Bentuk panjang: 40.000 + 5.000 + 300 + 70 + 2</div><p>Cara membaca: <i>empat puluh lima ribu tiga ratus tujuh puluh dua</i>. Bilangan 0 tidak dibaca, tetapi menjaga posisi angka.</p>`,e:["Tulis bentuk panjang 36.508 dan sebutkan nilai angka 6.","Pisahkan tiap angka: 3 (puluh ribuan), 6 (ribuan), 5 (ratusan), 0 (puluhan), 8 (satuan).","Nilai tiap angka: 30.000 + 6.000 + 500 + 0 + 8.","Angka 6 ada di tempat ribuan, jadi nilainya <b>6.000</b>."]},
+{n:"Pembulatan",i:"🎯",m:`<p>Membulatkan = mengganti bilangan dengan bilangan terdekat yang lebih mudah.</p><div class="box"><b>Aturan:</b> lihat angka tepat di kanan tempat yang dibulatkan.<br>• Angka 0–4 → <b>dibulatkan ke bawah</b> (tempat itu tetap, sisanya jadi 0).<br>• Angka 5–9 → <b>dibulatkan ke atas</b> (tempat itu +1, sisanya jadi 0).</div><p>Contoh: 6.472 ke ratusan → angka puluhan 7 (≥5) → <b>6.500</b>.</p>`,e:["Bulatkan 3.846 ke ratusan terdekat.","Tempat ratusan adalah angka 8. Lihat angka di kanannya (puluhan): 4.","4 kurang dari 5, maka dibulatkan ke bawah: ratusan tetap 8.","Sisanya menjadi 0 → <b>3.800</b>."]},
+{n:"Faktor, KPK & FPB",i:"🧩",m:`<p><b>Faktor</b> = bilangan yang habis membagi. Faktor 12: 1, 2, 3, 4, 6, 12.<br><b>Kelipatan</b> 4: 4, 8, 12, 16, …<br><b>Bilangan prima</b> hanya punya 2 faktor: 1 dan dirinya (2, 3, 5, 7, 11…).</p><div class="box"><b>FPB</b> = faktor persekutuan terbesar (dipakai untuk membagi sama rata).<br><b>KPK</b> = kelipatan persekutuan terkecil (dipakai untuk kejadian berulang).</div>`,e:["Cari KPK dan FPB dari 6 dan 9.","Kelipatan 6: 6, 12, <b>18</b>, 24. Kelipatan 9: 9, <b>18</b>, 27. Yang sama terkecil: 18.","Faktor 6: 1, 2, 3, 6. Faktor 9: 1, 3, 9.","Faktor sama: 1 dan 3, terbesar 3. Jadi <b>KPK = 18, FPB = 3</b>."]},
+{n:"Pecahan",i:"🍰",m:`<p>Pecahan: <b>pembilang/penyebut</b>. 3/4 berarti 3 bagian dari 4 bagian sama besar.</p><div class="box">• <b>Senilai</b>: kalikan pembilang & penyebut dengan angka sama. 1/2 = 2/4 = 3/6.<br>• <b>Penjumlahan/pengurangan</b>: penyebut harus sama, hitung pembilangnya saja.<br>• <b>Campuran</b>: 7/4 = 1 3/4 (7÷4 = 1 sisa 3).<br>• <b>Pecahan dari bilangan</b>: 1/4 dari 20 = 20 ÷ 4 = 5.</div>`,e:["Hitung 1/2 + 1/4.","Penyebut berbeda. Samakan: 1/2 = 2/4.","Jumlahkan pembilang: 2/4 + 1/4 = 3/4.","Hasil <b>3/4</b> (sudah paling sederhana)."]},
+{n:"Keliling & Luas",i:"📐",m:`<p><b>Keliling</b> = panjang semua sisi (satuan cm, m). <b>Luas</b> = banyak petak yang menutupi (satuan cm², m²).</p><div class="box"><b>Persegi</b> (sisi s): K = 4 × s ; L = s × s<br><b>Persegi panjang</b> (p, l): K = 2 × (p + l) ; L = p × l</div>`,e:["Persegi panjang p = 9 cm, l = 4 cm. Hitung keliling dan luas.","Keliling = 2 × (p + l) = 2 × (9 + 4).","2 × 13 = <b>26 cm</b>.","Luas = p × l = 9 × 4 = <b>36 cm²</b>."]}
+];
+// format: [topik, soal, jawaban benar, salah1, salah2, salah3, pembahasan]
+const B=[
+[0,"Nilai angka 5 pada bilangan 45.372 adalah …","5.000","500","50","50.000","Angka 5 menempati tempat ribuan, jadi nilainya 5.000."],
+[0,"Bilangan 23.405 dibaca …","dua puluh tiga ribu empat ratus lima","dua ribu tiga ratus empat puluh lima","dua puluh tiga ribu empat puluh lima","dua puluh tiga ribu lima ratus empat","23.405 = 23 ribu + 405 (empat ratus lima)."],
+[0,"Sepuluh ribu delapan ratus tiga ditulis …","10.803","10.083","18.003","1.803","10.000 + 800 + 3 = 10.803."],
+[0,"Bilangan terbesar dari angka 3, 7, 0, 9 (tanpa diulang) adalah …","9.730","9.703","7.930","9.037","Susun angka dari yang terbesar ke terkecil: 9, 7, 3, 0."],
+[0,"6.000 + 500 + 40 + 2 = …","6.542","6.452","6.524","6.052","Gabungkan nilai tempatnya: ribuan 6, ratusan 5, puluhan 4, satuan 2."],
+[0,"Nilai angka 8 pada 18.640 adalah …","8.000","800","80","80.000","Angka 8 berada di tempat ribuan (1 puluh ribuan, 8 ribuan)."],
+[1,"4.368 dibulatkan ke ratusan terdekat menjadi …","4.400","4.300","4.370","4.000","Angka puluhan 6 (≥5), maka ratusan naik: 4.300 → 4.400."],
+[1,"7.245 dibulatkan ke puluhan terdekat menjadi …","7.250","7.240","7.200","7.300","Angka satuan 5 dibulatkan ke atas: 7.240 → 7.250."],
+[1,"12.480 dibulatkan ke ribuan terdekat menjadi …","12.000","13.000","12.500","12.400","Angka ratusan 4 (<5) dibulatkan ke bawah: 12.000."],
+[1,"2.950 dibulatkan ke ratusan terdekat menjadi …","3.000","2.900","2.950","2.000","Puluhan 5 dibulatkan ke atas: 2.900 + 100 = 3.000."],
+[1,"Hasil pembulatan 83 ke puluhan terdekat adalah …","80","90","85","100","Satuan 3 (<5) dibulatkan ke bawah menjadi 80."],
+[1,"9.502 dibulatkan ke ribuan terdekat menjadi …","10.000","9.000","9.500","9.600","Ratusan 5 dibulatkan ke atas: 9.000 → 10.000."],
+[2,"Semua faktor dari 12 adalah …","1, 2, 3, 4, 6, 12","1, 2, 3, 4, 6","1, 2, 4, 6, 12","2, 3, 4, 6, 12","Bilangan yang habis membagi 12: 1, 2, 3, 4, 6, dan 12."],
+[2,"FPB dari 12 dan 18 adalah …","6","3","9","36","Faktor 12: 1,2,3,4,6,12. Faktor 18: 1,2,3,6,9,18. Sama terbesar: 6."],
+[2,"KPK dari 4 dan 6 adalah …","12","24","10","2","Kelipatan 4: 4, 8, 12. Kelipatan 6: 6, 12. Sama terkecil: 12."],
+[2,"Lampu merah menyala tiap 6 detik, lampu biru tiap 8 detik. Keduanya menyala bersamaan lagi setelah … detik.","24","12","48","14","Cari KPK 6 dan 8 = 24."],
+[2,"Manakah bilangan prima?","7","9","15","21","7 hanya habis dibagi 1 dan 7. Yang lain punya faktor lebih dari 2."],
+[2,"24 kue dan 36 permen dibagi sama rata ke kantong sebanyak-banyaknya. Banyak kantong …","12","6","24","72","Banyak terbesar = FPB 24 dan 36 = 12."],
+[3,"1/2 + 1/4 = …","3/4","2/6","2/4","1/6","1/2 = 2/4, lalu 2/4 + 1/4 = 3/4."],
+[3,"3/5 − 1/5 = …","2/5","4/5","2/10","3/10","Penyebut sama, kurangkan pembilang: 3 − 1 = 2."],
+[3,"Pecahan yang senilai dengan 1/2 adalah …","3/6","2/6","1/3","3/5","1/2 dikali 3 pada pembilang dan penyebut = 3/6."],
+[3,"Pecahan yang paling besar adalah …","3/4","1/2","2/5","1/4","Dalam bentuk desimal: 0,75 ; 0,5 ; 0,4 ; 0,25. Yang terbesar 3/4."],
+[3,"Ibu punya 20 kue, 1/4 bagian diberikan kepada tetangga. Kue yang diberikan …","5","4","10","15","1/4 × 20 = 20 ÷ 4 = 5 kue."],
+[3,"Pecahan 7/4 jika ditulis campuran adalah …","1 3/4","1 1/4","2","3/4","7 ÷ 4 = 1 sisa 3, jadi 1 3/4."],
+[4,"Keliling persegi dengan sisi 7 cm adalah …","28 cm","49 cm","14 cm","21 cm","K = 4 × s = 4 × 7 = 28 cm."],
+[4,"Luas persegi panjang dengan p = 8 cm dan l = 5 cm adalah …","40 cm²","26 cm²","13 cm²","80 cm²","L = p × l = 8 × 5 = 40 cm²."],
+[4,"Keliling persegi panjang p = 10 cm dan l = 6 cm adalah …","32 cm","60 cm","16 cm","22 cm","K = 2 × (10 + 6) = 2 × 16 = 32 cm."],
+[4,"Luas persegi dengan sisi 9 m adalah …","81 m²","36 m²","18 m²","72 m²","L = s × s = 9 × 9 = 81 m²."],
+[4,"Keliling sebuah persegi 36 cm. Panjang sisinya …","9 cm","6 cm","18 cm","12 cm","s = K ÷ 4 = 36 ÷ 4 = 9 cm."],
+[4,"Kebun berukuran 12 m × 8 m akan dipagari. Panjang pagar yang dibutuhkan …","40 m","96 m","20 m","48 m","Keliling = 2 × (12 + 8) = 40 m."]
+];
+// ===== UTIL & STATE =====
+const app=document.getElementById("app");
+let S;try{S=JSON.parse(localStorage.getItem("rb4"))}catch(e){}
+S=S||{name:"",hist:[],read:{},ex:{}};
+const save=()=>{try{localStorage.setItem("rb4",JSON.stringify(S))}catch(e){}};
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let Q=[],cur=0,view="home";
+function nav(v,x){view=v;const l=[["home","🏠 Beranda"],["materi","📖 Materi"],["latihan","✏️ Latihan"],["progres","📊 Progres"]];
+ document.getElementById("nav").innerHTML=l.map(a=>`<button class="${a[0]==view?"on":"alt"}" onclick="nav('${a[0]}')">${a[1]}</button>`).join("");
+ ({home,materi:()=>materi(x),latihan,progres,quiz,hasil})[v]();scrollTo(0,0);if(v=="hasil"&&Q.filter(q=>q.a===B[q.i][2]).length/Q.length>=.8)confetti()}
+function confetti(){for(let i=0;i<60;i++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360},85%,60%);animation-delay:${Math.random()*1.2}s;border-radius:${Math.random()>.5?"50%":"2px"}`;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}}
+// ===== HALAMAN =====
+function home(){const rd=Object.keys(S.read).length,best=S.hist.length?Math.max(...S.hist.map(h=>h.s)):0;
+ app.innerHTML=`<div class="card hero"><h2>Halo${S.name?", "+esc(S.name):""}! 👋</h2>
+ <p>Selamat datang di <b>Ruang Belajar Kelas 4</b> SD Negeri 2 Panerusan Wetan. Belajar mandiri: baca materi, pelajari contoh, lalu latihan soal.</p>
+ <label>Nama kamu:<input id="nm" value="${esc(S.name)}" placeholder="Tulis namamu" maxlength="30"></label>
+ <div class="row"><button onclick="S.name=document.getElementById('nm').value.trim();save();home()">Simpan Nama</button></div></div>
+ <div class="grid"><div class="card"><b>📖 Materi dibaca</b><div class="bar"><i style="width:${rd/T.length*100}%"></i></div>${rd} dari ${T.length}</div>
+ <div class="card"><b>🏆 Nilai terbaik</b><div class="score" style="font-size:2rem">${best}</div></div>
+ <div class="card"><b>✏️ Latihan selesai</b><div class="score" style="font-size:2rem">${S.hist.length}</div></div></div>
+ <div class="card"><b>Langkah belajar:</b><ol><li>Buka <b>Materi</b>, baca sampai selesai.</li><li>Ikuti <b>Contoh Soal</b> langkah demi langkah.</li><li>Kerjakan <b>Latihan</b> (10, 20, atau 30 soal).</li><li>Pelajari pembahasan dan ulangi soal yang salah.</li></ol>
+ <button class="ok" onclick="nav('materi')">Mulai Belajar ▶</button></div>`}
+function materi(i){if(i===undefined){app.innerHTML=`<div class="card"><h2>📖 Pilih Materi</h2><div class="grid">${T.map((t,k)=>`<button class="tp c${k}" onclick="nav('materi',${k})"><span class="em">${t.i}</span><b>${t.n}</b><small>${S.read[k]?"✓ Sudah dibaca":"Belum dibaca"}</small></button>`).join("")}</div></div>`;return}
+ const t=T[i];app.innerHTML=`<div class="card"><h2>${t.i} ${t.n}</h2>${t.m}</div>
+ <div class="card"><h3>💡 Contoh Soal (bertahap)</h3><p><b>${t.e[0]}</b></p><div id="st"></div>
+ <div class="row"><button id="nx" onclick="stp(${i})">Tampilkan Langkah 1</button></div></div>
+ <div class="row"><button class="alt" onclick="nav('materi')">◀ Daftar Materi</button><button class="ok" onclick="S.read[${i}]=1;save();nav('latihan')">Sudah paham → Latihan</button></div>`;
+ S.read[i]=1;save();window.sc=0}
+function stp(i){const t=T[i],n=++sc;document.getElementById("st").insertAdjacentHTML("beforeend",`<div class="step"><b>Langkah ${n}:</b> ${t.e[n]}</div>`);
+ const b=document.getElementById("nx");if(n>=t.e.length-1){b.disabled=true;b.textContent="Selesai ✓"}else b.textContent="Tampilkan Langkah "+(n+1)}
+function latihan(){app.innerHTML=`<div class="card"><h2>✏️ Latihan Soal</h2><p>Bank soal: <b>${B.length} soal</b>. Soal dan pilihan jawaban diacak setiap sesi. Pilih jumlah soal:</p>
+ <div class="grid">${[10,20,30].map(n=>`<button onclick="mulai(${n})">${n} Soal</button>`).join("")}</div></div>`}
+function mulai(n,ids){const pool=ids||sh(B.map((_,i)=>i)).slice(0,n);
+ Q=sh(pool).map(i=>({i,o:sh(B[i].slice(2,6)),a:null}));cur=0;nav("quiz")}
+function quiz(){const q=Q[cur],b=B[q.i],done=Q.filter(x=>x.a!==null).length;
+ app.innerHTML=`<div class="card"><div class="pb">Soal ${cur+1} dari ${Q.length} · Terjawab ${done}</div><div class="bar"><i style="width:${done/Q.length*100}%"></i></div>
+ <p><b>${b[1]}</b></p>${q.o.map((o,j)=>`<button class="opt ${q.a===o?"sel":""}" data-o="${esc(o)}" onclick="pilih(this.dataset.o)"><span class="lt">${"ABCD"[j]}</span>${esc(o)}</button>`).join("")}
+ <div class="row"><button class="alt" ${cur?"":"disabled"} onclick="cur--;quiz()">◀ Sebelumnya</button>
+ ${cur<Q.length-1?`<button onclick="cur++;quiz()">Berikutnya ▶</button>`:""}
+ <button class="ok" onclick="selesai()">Selesai & Nilai</button></div></div>`}
+function pilih(o){Q[cur].a=o;quiz()}
+function selesai(){const k=Q.filter(x=>x.a===null).length;if(k&&!confirm(k+" soal belum dijawab. Tetap selesai?"))return;
+ const bn=Q.filter(q=>q.a===B[q.i][2]).length,s=Math.round(bn/Q.length*100);
+ S.hist.push({d:new Date().toLocaleDateString("id-ID"),n:Q.length,b:bn,s});S.hist=S.hist.slice(-50);save();nav("hasil")}
+function hasil(){const bn=Q.filter(q=>q.a===B[q.i][2]).length,s=Math.round(bn/Q.length*100),sal=Q.filter(q=>q.a!==B[q.i][2]).map(q=>q.i);
+ const pesan=s>=80?"Hebat sekali! 🌟":s>=60?"Bagus! Terus berlatih 💪":"Jangan menyerah, pelajari pembahasannya 📚";
+ app.innerHTML=`<div class="card"><div class="score" style="color:${s>=60?"var(--g)":"var(--r)"}">${s>=80?"🏆 ":s>=60?"⭐ ":"💪 "}${s}</div><p style="text-align:center">${S.name?esc(S.name)+", ":""}${pesan}<br>Benar ${bn} · Salah ${Q.length-bn} dari ${Q.length} soal</p>
+ <div class="row" style="justify-content:center">${sal.length?`<button onclick="mulai(0,[${sal}])">🔁 Ulangi ${sal.length} Soal yang Salah</button>`:""}<button class="alt" onclick="nav('latihan')">Latihan Baru</button></div></div>
+ <h3>Pembahasan</h3>${Q.map((q,k)=>{const b=B[q.i],ok=q.a===b[2];return `<div class="card"><b>${k+1}. ${b[1]}</b>${q.o.map(o=>`<div class="opt ${o===b[2]?"b":o===q.a?"s":""}" style="padding:6px 12px;border-radius:10px"><span class="lt" style="display:none"></span>${esc(o)}${o===b[2]?" ✓":o===q.a?" ✗ (jawabanmu)":""}</div>`).join("")}
+ ${q.a===null?"<p>⚠️ Tidak dijawab.</p>":""}<div class="box">💬 ${b[6]}</div></div>`}).join("")}`}
+function progres(){const h=S.hist,avg=h.length?Math.round(h.reduce((a,x)=>a+x.s,0)/h.length):0;
+ app.innerHTML=`<div class="card"><h2>📊 Progres Belajar</h2><p>Disimpan di perangkat ini. Materi dibaca: <b>${Object.keys(S.read).length}/${T.length}</b> · Rata-rata nilai: <b>${avg}</b></p>
+ ${h.length?`<table style="width:100%;border-collapse:collapse"><tr><th align=left>Tanggal</th><th>Soal</th><th>Benar</th><th>Nilai</th></tr>${h.slice().reverse().map(x=>`<tr style="border-top:1px solid #e2e8f0"><td>${x.d}</td><td align=center>${x.n}</td><td align=center>${x.b}</td><td align=center><b>${x.s}</b></td></tr>`).join("")}</table>`:"<p>Belum ada latihan.</p>"}
+ <div class="row"><button class="alt" onclick="if(confirm('Hapus semua progres?')){S={name:S.name,hist:[],read:{},ex:{}};save();progres()}">Hapus Progres</button></div></div>`}
+nav("home");
+</script>
+</body>
+</html>
